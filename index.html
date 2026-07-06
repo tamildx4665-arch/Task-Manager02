@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DNP Task Manager</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="style.css">
+    
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#4f46e5">
+</head>
+<body class="bg-gray-100 min-h-screen p-4 md:p-8 flex justify-center items-start">
+
+    <div class="w-full max-w-xl bg-white rounded-2xl shadow-xl p-6 mt-6">
+        <div class="text-center mb-6">
+            <h1 class="text-3xl font-extrabold text-indigo-600">📋 DNP டாஸ்க் மேனேஜர்</h1>
+            <p class="text-gray-500 text-sm mt-1">பள்ளி மற்றும் டிசைன் வேலைகளை திட்டமிடுங்கள்</p>
+        </div>
+
+        <form id="taskForm" class="space-y-4 mb-6">
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">செய்ய வேண்டிய வேலை</label>
+                <input type="text" id="taskTitle" class="w-full p-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none" placeholder="உதாரணம்: Grade 8 மார்க் ஷீட் தயார் செய்தல்..." required>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">பிரிவு (Category)</label>
+                    <select id="taskCategory" class="w-full p-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                        <option value="School">🏫 பள்ளி வேலைகள்</option>
+                        <option value="Design">🎨 டிசைன் / எடிட்டிங்</option>
+                        <option value="Personal">🏠 தனிப்பட்டவை</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">முடிக்க வேண்டிய நேரம்</label>
+                    <input type="datetime-local" id="taskDeadline" class="w-full p-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                </div>
+            </div>
+
+            <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold p-3 rounded-xl transition duration-200 shadow-md">
+                веலையைச் சேர் (+ Add Task)
+            </button>
+        </form>
+
+        <hr class="border-gray-200 mb-6">
+
+        <div>
+            <h2 class="text-xl font-bold text-gray-800 mb-4">நடப்பு வேலைகள் (Active Tasks)</h2>
+            <ul id="taskList" class="space-y-3"></ul>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js')
+                    .then(reg => console.log('Service Worker Registered!'))
+                    .catch(err => console.log('Service Worker Error', err));
+            });
+        }
+    </script>
+</body>
+</html>
